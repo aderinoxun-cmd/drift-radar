@@ -9,7 +9,7 @@
   "version": {
     "schema_version": "1.0.0",
     "snapshot_revision": 2,
-    "actor_build": "0.2.3"
+    "actor_build": "0.3.2"
   },
   "status": {
     "public_store_page": "verified",
@@ -182,6 +182,26 @@
       },
       "effect": "Starts an Actor run when sent through call-actor or the API and returns machine-readable coverage in the default dataset.",
       "no_run_alternative": "Read the coverage in this file or in publication/README.md without starting a run."
+    },
+    "check_batch": {
+      "input": {
+        "operation": "check_batch",
+        "targets": [
+          {
+            "connector": "source-hubspot",
+            "stream": "deals",
+            "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+            "version": "6.13.0"
+          },
+          {
+            "connector": "source-shopify",
+            "stream": "bulk_streams",
+            "scenario": "shopify_bulk_checkpoint_omission",
+            "version": "3.5.1"
+          }
+        ]
+      },
+      "effect": "One run returns one row per target (1 to 20) in input order. Every row echoes its exact target in scope, including unknown rows. Each row stands alone; no conclusion about a set of connectors is provided."
     },
     "check": {
       "input": {
