@@ -1,0 +1,16 @@
+{
+  "title": "Drift Radar evidence lookup",
+  "description": "Describe the historical evidence or check an exact version. Never submit contact details, account data, or credentials.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "operation": {"title":"Operation","description":"Describe exact coverage, or check an exact case.","type":"string","editor":"select","enum":["describe","check"],"enumTitles":["Describe coverage","Check evidence"],"default":"describe","prefill":"describe"},
+    "connector": {"title":"Connector","description":"Supported target is source-hubspot.","type":"string","editor":"textfield","maxLength":64},
+    "stream": {"title":"Stream","description":"Supported stream is deals.","type":"string","editor":"textfield","maxLength":64},
+    "scenario": {"title":"Scenario","description":"Supported scenario: deals_full_refresh_overwrite_concurrent_updates.","type":"string","editor":"textfield","maxLength":64},
+    "version": {"title":"Connector version","description":"Exact version as published, without a v prefix; e.g. 6.13.0.","type":"string","editor":"textfield","maxLength":64},
+    "sync_state": {"title":"Sync state","description":"The documented 6.14.2 fix applies here only when explicitly absent.","type":"string","editor":"select","enum":["absent","present","unknown"],"enumTitles":["Absent","Present","Unknown"]}
+  },
+  "required": []
+}
