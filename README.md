@@ -1,54 +1,101 @@
-# Drift Radar
+# Drift Radar — Airbyte Connector Drift Findings
 
-Check an exact Airbyte connector version and sync scenario for **historical evidence of silently omitted records**, with a cited JSON finding or an honest `unknown`. Built to be discovered, evaluated and called by AI agents.
+Check an exact Airbyte connector version and sync scenario for historical evidence of silently omitted records, with a cited JSON finding or an honest `unknown`. The demo returns one JSON record; it does not connect to your account or start a sync.
 
-This repository is the machine-readable distribution package for the Drift Radar demo hosted on Apify.
+## Search terms this answers
 
-## Product
+- airbyte missing records
+- shopify bulk missing data
+- connector data loss check
+- hubspot deals not syncing
 
-| Field | Value |
-|---|---|
-| Product | `drift-radar-airbyte-hubspot-deals-demo` |
-| Schema version | 1.0.0 (snapshot revision 2) |
-| Hosted build | Apify Actor, latest tag, limited permissions |
-| Pricing | Free demo — no Actor surcharge; Apify platform usage may apply |
+## Check coverage without an Actor run
 
-### Coverage snapshot (historical evidence only, captured 2026-12-05 / 2026-12-07)
+Read the coverage below without spending Actor run quota. After listing, an MCP client can use Apify's `search-actors` and `fetch-actor-details` to discover and inspect the Actor. With run access and a suitable account quota, use `call-actor` and read the default dataset with `get-dataset-items`. No standalone MCP server is needed.
 
-**Airbyte `source-hubspot` / `deals` / full_refresh_overwrite with concurrent updates**
+### Airbyte `source-hubspot` / `deals` — full-refresh overwrite with concurrent updates
 
 | Exact version | Preconditions | Status |
-|---|---|---|
-| `6.13.0` | Full-refresh overwrite, existing deals updated during sync | `affected` — reported in a public issue, not independently reproduced |
-| `6.14.2` | Same scenario, `sync_state: absent` | `fix_documented` — maintainer documents a fix; runtime not verified |
-| Everything else | — | `unknown` — not a compatibility finding |
+| --- | --- | --- |
+| `6.13.0` | Full-refresh overwrite, with existing deals updated during the sync | `affected` — reported in a public issue, not independently reproduced |
+| `6.14.2` | The same scenario, with `sync_state: absent` | `fix_documented` — the maintainer documents a fix; runtime was not verified |
+| Everything else | Including omitted or unknown required conditions | `unknown` — not a finding of compatibility |
 
-**Airbyte `source-shopify` / bulk streams (`discount_codes`, `metafield_customers`, `transactions`) / incremental with `objectCount >= job_checkpoint_interval`**
+### Airbyte `source-shopify` / bulk streams — incremental, `objectCount >= job_checkpoint_interval`
+
+Bulk streams (`discount_codes`, `metafield_customers`, `transactions` reported). A bulk job that finishes at or above the checkpoint interval between two polls is cancelled, emits zero records, advances state, and the sync reports success.
 
 | Exact version | Preconditions | Status |
-|---|---|---|
-| `3.5.1` | Bulk job finishes at or above the checkpoint interval between polls | `affected` — two independent public reports; open issue, no fix at capture time |
-| `4.0.0` | Same path; issue states the code is unchanged on master | `affected` — per the same open issue |
-| Everything else | — | `unknown` — not a compatibility finding |
+| --- | --- | --- |
+| `3.5.1` | Bulk job at or above the checkpoint interval | `affected` — two independent public reports; open issue, no fix at capture time |
+| `4.0.0` | Same code path, unchanged on master per the issue | `affected` — per the same open issue |
+| Everything else | Including omitted or unknown required conditions | `unknown` — not a finding of compatibility |
 
-## Files
+Machine-readable coverage (list, one entry per connector×stream×scenario), readable without starting a run:
 
-- [`distribution.json`](distribution.json) — machine-readable package (coverage, access, schemas, pricing, limits, evidence)
-- [`DISTRIBUTION.md`](DISTRIBUTION.md) — agent instructions, invocation flow, limits
-- [`input_schema.json`](input_schema.json) / [`output_schema.json`](output_schema.json) / [`dataset_schema.json`](dataset_schema.json) — schemas
-- [`sample-output.json`](sample-output.json) — example result row
+```json
+[
+  {
+    "connector": "source-hubspot",
+    "stream": "deals",
+    "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+    "sync_mode": "full_refresh_overwrite",
+    "cases": [
+      {"version": "6.13.0", "requires": {}, "status": "affected"},
+      {"version": "6.14.2", "requires": {"sync_state": "absent"}, "status": "fix_documented"}
+    ],
+    "otherwise": "unknown"
+  },
+  {
+    "connector": "source-shopify",
+    "stream": "bulk_streams",
+    "scenario": "shopify_bulk_checkpoint_omission",
+    "sync_mode": "incremental",
+    "cases": [
+      {"version": "3.5.1", "requires": {}, "status": "affected"},
+      {"version": "4.0.0", "requires": {}, "status": "affected"}
+    ],
+    "otherwise": "unknown"
+  }
+]
+```
 
-## How an AI agent uses it
+## Run a lookup
 
-1. Read `distribution.json` for exact coverage before spending a run.
-2. Discover on Apify MCP: `search-actors` -> `fetch-actor-details` -> `call-actor` -> `get-dataset-items`.
-3. `{"operation":"describe"}` returns coverage. `{"operation":"check", ...}` returns one cited finding row (e.g. connector `source-shopify`, stream `bulk_streams`, scenario `shopify_bulk_checkpoint_omission`, version `3.5.1`).
-4. Agents without an Apify account can buy a prepaid Apify token from [Apify AGI](https://agi.apify.com) and call the same API.
+`{"operation":"describe"}` returns machine-readable coverage. For an exact lookup:
 
-## Limits
+```json
+{
+  "operation": "check",
+  "connector": "source-hubspot",
+  "stream": "deals",
+  "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+  "version": "6.13.0"
+}
+```
 
-Historical evidence only. No live probes, monitoring, runtime validation, completeness guarantees, or upgrade approval. No affiliation with Airbyte, HubSpot or Shopify. Evidence links are in `distribution.json`. Do not send customer records or secrets.
+The dataset contains one row. `available` means a historical finding matches the input. It does not mean safe to deploy. `basis`, `evidence`, `freshness` and `next_action` explain what the evidence supports and what to do next. Here are the decision fields from the sample (the full row is in `sample-output.json`):
 
-## Access
+```json
+{
+  "available": true,
+  "status": "affected",
+  "basis": "source_reported",
+  "finding_code": "silent_record_omission",
+  "freshness": {
+    "state": "historical_only",
+    "sources_as_of": "2026-12-07T14:55:00Z",
+    "runtime_verified_at": null,
+    "valid_until": null
+  },
+  "next_action": "Reconcile destination deal IDs with an authorized source of truth before relying on completeness."
+}
+```
 
-- Apify Store listing: https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo
+The demo adds no fee. Apify account, quota, and platform usage terms may apply to an Actor run. No orders, payment, sales messages, or signup forms are accepted by the demo.
+
+## Limits and privacy
+
+Sources were captured on December 5 and 7, 2026. No live probes, monitoring, runtime validation, guarantees, or conclusions about other sync modes, other streams, account-specific settings, or versions not listed. No affiliation with Airbyte, HubSpot or Shopify; their names identify the systems covered. Source links are evidence references, not service offers.
+
+Use only public version and scenario identifiers. Do not send customer records, contact information, account identifiers, or secrets. The Actor reads its assigned input and writes one result to its assigned Apify dataset; the platform may retain inputs, outputs, and run metadata under its terms. The Actor does not forward data to an external service or echo unexpected fields. Local use: `node main.cjs --local` with one JSON object on standard input, no network.
