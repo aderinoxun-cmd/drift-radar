@@ -1,0 +1,166 @@
+# Drift Radar - distribution package
+
+Machine-readable companion: [distribution.json](distribution.json).
+
+## Product
+
+- Name: `drift-radar-airbyte-hubspot-deals-demo`
+- Actor ID: `sFWgod6pN6WLW0Bzn`
+- Title: Drift Radar — Airbyte × HubSpot Deals
+- Schema version: `1.0.0`
+- Snapshot revision: `1`
+- Actor build: `0.1.1`
+- Public Store page: verified on `2026-12-07`; no live Actor run was performed for this package.
+- Freshness: `historical_only`; sources captured at `2026-12-05T18:11:08Z`; runtime verification: none.
+
+The product checks for historical evidence of omitted HubSpot deals in an exact Airbyte connector version and sync scenario. It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte or HubSpot account and does not start a sync.
+
+## Coverage
+
+This is the exact coverage from `publication/product.json`.
+
+| Connector version | Required conditions | Status | Basis |
+| --- | --- | --- | --- |
+| `6.13.0` | none | `affected` | `source_reported` |
+| `6.14.2` | `sync_state: absent` | `fix_documented` | `maintainer_documented` |
+| Everything else | including omitted or unknown required conditions | `unknown` | - |
+
+- Platform: `airbyte`
+- Connector: `source-hubspot`
+- Stream: `deals`
+- Scenario: `deals_full_refresh_overwrite_concurrent_updates`
+- Sync mode: `full_refresh_overwrite`
+- Trigger: Existing deals are updated during the sync.
+- Finding code: `silent_record_omission`
+
+Case statements:
+
+- `6.13.0`: A public issue reports missing deals in completed full-refresh syncs; not independently reproduced by us. Evidence: https://github.com/airbytehq/airbyte/issues/91051
+- `6.14.2`: The maintainer documents a fix for the no-state full-refresh path; runtime not verified by us. Evidence: HubSpot connector changelog 6.14.2.
+
+`unknown` is not a finding of compatibility.
+
+## Access
+
+### Apify Store
+
+Intended public URL: <https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo>
+
+The public Store page was verified on `2026-12-07`. Store search indexing and a live Actor run were not verified for this package.
+
+### MCP
+
+Use the Apify MCP server at `https://mcp.apify.com`. No standalone MCP server is required.
+
+1. `search-actors` - find the Actor. Discovery does not require authentication.
+2. `fetch-actor-details` - read the input schema, README, and pricing; request the output schema if needed. Discovery does not require authentication.
+3. `call-actor` - run `describe` or `check`. Requires an Apify account/OAuth or API token with run access and available quota. Returns run status and storage IDs, not the result.
+4. `get-dataset-items` - read the single row from the run's default dataset.
+
+### API
+
+`POST https://api.apify.com/v2/actors/sFWgod6pN6WLW0Bzn/runs`
+
+Authentication: `Authorization: Bearer <APIFY_TOKEN>`. The token is not included in this package. The endpoint starts a run; read the run's default dataset for the result.
+
+## Input
+
+Schema: `../publication/.actor/input_schema.json`
+
+| Field | Type | Required | Values and notes |
+| --- | --- | --- | --- |
+| `operation` | string | no | `describe` or `check`; default `describe` |
+| `connector` | string | no | supported target: `source-hubspot` |
+| `stream` | string | no | supported stream: `deals` |
+| `scenario` | string | no | supported scenario: `deals_full_refresh_overwrite_concurrent_updates` |
+| `version` | string | no | exact connector version, without a `v` prefix; for example `6.13.0` |
+| `sync_state` | string | no | `absent`, `present`, or `unknown`; the `6.14.2` fix applies only when explicitly `absent` |
+
+The schema sets `additionalProperties: false`. Text fields have a maximum length of 64 characters. No field is required.
+
+Examples:
+
+```json
+{"operation":"describe"}
+```
+
+```json
+{
+  "operation": "check",
+  "connector": "source-hubspot",
+  "stream": "deals",
+  "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+  "version": "6.13.0"
+}
+```
+
+```json
+{
+  "operation": "check",
+  "connector": "source-hubspot",
+  "stream": "deals",
+  "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+  "version": "6.14.2",
+  "sync_state": "absent"
+}
+```
+
+Sending `describe` through `call-actor` or the API starts an Actor run. The coverage above can be read without starting a run.
+
+## Output
+
+Schema: `../publication/.actor/output_schema.json`
+
+The default dataset contains one row. Sample: `../publication/sample-output.json`.
+
+The sample row contains: `product`, `schema_version`, `snapshot_revision`, `freshness`, `available`, `status`, `basis`, `finding_code`, `scope`, `statement`, `evidence`, `next_action`, and `limitations`.
+
+The dataset schema also declares `coverage`, `commerce`, and `message`. Declared `status` values are `coverage`, `affected`, `fix_documented`, `unknown`, and `invalid_input`.
+
+`available: true` means a historical finding matches the input. It does not mean the target is safe to deploy, compatible, or approved for an upgrade. Read `basis`, `evidence`, `freshness`, and `next_action` for what the result supports.
+
+## Pricing
+
+- Actor price: `FREE`, `$0` (no Actor surcharge).
+- Store pricing model: pay per usage; only Apify platform usage is charged.
+- Pay-per-event: `PLANNED`; price undetermined; not enabled.
+- Apify account, quota, and platform usage terms may apply to a run.
+- Orders are disabled.
+
+## Agent procedure
+
+1. Discover the Actor with `search-actors`.
+2. Inspect it with `fetch-actor-details`; request the output schema if the client needs it.
+3. Run `{"operation":"describe"}` for machine-readable coverage, or run `check` with an exact version and the required `sync_state` condition.
+4. Read the default dataset with `get-dataset-items` using the `datasetId` returned by `call-actor`, or read the run's default dataset through the API.
+5. Treat `available: true` as a historical match, not as a deployment decision. Use `next_action` for the stated follow-up.
+
+Use only public version and scenario identifiers. Do not send customer records, contact information, account identifiers, credentials, or secrets.
+
+## Limitations
+
+- Historical evidence only. No live probes, monitoring, or access to your Airbyte or HubSpot account.
+- No inference for incremental sync, other streams, account-specific settings, or other versions.
+- No runtime reproduction, incident frequency estimate, completeness guarantee, or deployment recommendation.
+
+## Evidence
+
+Product contract: `../publication/product.json`
+
+README: `../publication/README.md`
+
+Sample output: `../publication/sample-output.json`
+
+| Source ID | Kind | URL | Locator | Captured at |
+| --- | --- | --- | --- | --- |
+| `ab-issue-91051` | `issue_report` | <https://github.com/airbytehq/airbyte/issues/91051> | Airbyte issue #91051; Connector Version and Relevant information | `2026-12-05T18:11:08Z` |
+| `ab-hubspot-changelog-6-14-2` | `release_note` | <https://github.com/airbytehq/airbyte/blob/master/docs/integrations/sources/hubspot.md> | HubSpot connector changelog, version 6.14.2; PR #91806 | `2026-12-05T18:10:48Z` |
+
+No affiliation with Airbyte or HubSpot. Their names identify the systems covered. Source links are evidence references, not service offers.
+
+## Package contents
+
+- `distribution.json` - machine-readable product description, coverage, access paths, schemas, sample reference, pricing, agent instructions, limitations, and sources.
+- `DISTRIBUTION.md` - this human-readable description.
+
+The package contains no tokens, secrets, account data, or internal reports. It references source files by relative path.
