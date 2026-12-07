@@ -1,0 +1,33 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "product": { "type": "string" },
+    "schema_version": { "type": "string" },
+    "snapshot_revision": { "type": "integer" },
+    "status": { "type": "string", "description": "coverage, affected, fix_documented, unknown, or invalid_input" },
+    "available": { "type": "boolean", "description": "A historical finding matches the input; not a compatibility guarantee" },
+    "basis": { "type": "string" },
+    "freshness": { "type": "object" },
+    "coverage": { "type": "object" },
+    "scope": { "type": "object" },
+    "finding_code": { "type": "string" },
+    "statement": { "type": "string" },
+    "evidence": { "type": "array" },
+    "next_action": { "type": "string" },
+    "limitations": { "type": "array" },
+    "commerce": { "type": "object" },
+    "message": { "type": "string" }
+  },
+  "views": {
+    "overview": {
+      "title": "Evidence decision",
+      "transformation": { "fields": ["status", "available", "basis", "next_action"] },
+      "display": { "component": "table", "properties": {
+        "status": { "label": "Status", "format": "text" },
+        "available": { "label": "Available", "format": "boolean" },
+        "basis": { "label": "Basis", "format": "text" },
+        "next_action": { "label": "Next action", "format": "text" }
+      } }
+    }
+  }
+}
