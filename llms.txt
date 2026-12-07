@@ -1,0 +1,13 @@
+# Drift Radar
+
+Drift Radar checks an exact Airbyte connector version and sync scenario for historical evidence of silent record omission, and returns one cited JSON finding or unknown. Demo coverage: Airbyte source-hubspot / deals / full_refresh_overwrite with concurrent updates (6.13.0 affected per public issue; 6.14.2 fix_documented on the no-state path).
+
+- Store listing: https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo
+- Machine-readable package: distribution.json
+- Input schema: input_schema.json
+- Output schema: output_schema.json
+- Example result: sample-output.json
+- Agent instructions and limits: DISTRIBUTION.md
+
+Run flow for an AI agent via Apify MCP: search-actors -> fetch-actor-details -> call-actor -> get-dataset-items.
+Free demo: no Actor surcharge. Evidence-based, no live probes, no account access, no guarantees.
