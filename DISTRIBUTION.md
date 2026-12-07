@@ -9,7 +9,7 @@ Machine-readable companion: [distribution.json](distribution.json).
 - Title: Drift Radar - Airbyte & Shopify Data Loss Check (HubSpot, Bulk)
 - Schema version: `1.0.0`
 - Snapshot revision: `2`
-- Actor build: `0.2.3`
+- Actor build: `0.3.2` (adds `check_batch`: 1-20 targets per run; published on `latest`)
 - Public Store page: verified on `2026-12-07`; no live Actor run was performed for this package.
 - Freshness: `historical_only`; sources captured at `2026-12-07T14:55:00Z` (Shopify) and `2026-12-05` (HubSpot); runtime verification: none.
 
@@ -93,12 +93,13 @@ Schema: `../publication/.actor/input_schema.json`
 
 | Field | Type | Required | Values and notes |
 | --- | --- | --- | --- |
-| `operation` | string | no | `describe` or `check`; default `describe` |
+| `operation` | string | no | `describe`, `check`, or `check_batch`; default `describe` |
 | `connector` | string | no | Airbyte connector id. Covered: `source-hubspot`, `source-shopify`. Other connectors return `unknown` |
 | `stream` | string | no | Stream id. Covered: `deals` (`source-hubspot`), `bulk_streams` (`source-shopify`: `discount_codes`, `metafield_customers`, `transactions` reported) |
 | `scenario` | string | no | Covered scenarios: `deals_full_refresh_overwrite_concurrent_updates` (HubSpot), `shopify_bulk_checkpoint_omission` (Shopify bulk: `objectCount >= job_checkpoint_interval`) |
 | `version` | string | no | exact connector version, without a `v` prefix; for example `6.13.0` |
 | `sync_state` | string | no | `absent`, `present`, or `unknown`; the `6.14.2` fix applies only when explicitly `absent` |
+| `targets` | array of objects | no | `check_batch` only: 1 to 20 exact targets in one run; each item requires `connector`, `stream`, `scenario`, `version` (optional `sync_state`); any structurally invalid target invalidates the whole run |
 
 The schema sets `additionalProperties: false`. Text fields have a maximum length of 64 characters. No field is required.
 
@@ -120,12 +121,11 @@ Examples:
 
 ```json
 {
-  "operation": "check",
-  "connector": "source-hubspot",
-  "stream": "deals",
-  "scenario": "deals_full_refresh_overwrite_concurrent_updates",
-  "version": "6.14.2",
-  "sync_state": "absent"
+  "operation": "check_batch",
+  "targets": [
+    {"connector":"source-hubspot","stream":"deals","scenario":"deals_full_refresh_overwrite_concurrent_updates","version":"6.14.2","sync_state":"absent"},
+    {"connector":"source-shopify","stream":"bulk_streams","scenario":"shopify_bulk_checkpoint_omission","version":"4.0.0"}
+  ]
 }
 ```
 
