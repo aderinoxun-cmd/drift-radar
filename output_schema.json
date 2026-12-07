@@ -5,6 +5,7 @@
     "result": {
       "type": "string",
       "title": "One lookup result (JSON)",
+      "description": "A single JSON row in the run dataset. Fields: product, schema_version, snapshot_revision, freshness (historical_only; sources_as_of; runtime_verified_at: null), available (true only when a historical finding matches the input), status (affected | fix_documented | unknown | coverage | invalid_input), basis (source_reported | maintainer_documented | no_evidence), finding_code (silent_record_omission), scope (connector/stream/scenario/version/requires as sent), statement (what the evidence supports), evidence (cited sources with urls and captured_at), next_action (recommended verification, never an upgrade approval), limitations. available=true is a historical finding, not a compatibility guarantee or a deployment approval.",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
     }
   }
