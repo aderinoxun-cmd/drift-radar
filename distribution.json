@@ -4,12 +4,12 @@
   "name": "drift-radar-airbyte-hubspot-deals-demo",
   "id": "sFWgod6pN6WLW0Bzn",
   "product_id": "drift-radar-airbyte-hubspot-deals-demo",
-  "title": "Drift Radar — Airbyte Connector Drift Findings",
-  "description": "Check for historical evidence of silently omitted records in exact Airbyte connector versions and sync scenarios (HubSpot deals, Shopify bulk streams). Returns a cited JSON finding or unknown.",
+  "title": "Drift Radar - Airbyte & Shopify Data Loss Check (HubSpot, Bulk)",
+  "description": "Check an Airbyte connector version for reported data loss: missing records, incomplete syncs, silently dropped rows (HubSpot deals, Shopify bulk streams). Returns one cited JSON finding or unknown for exact connector versions and sync scenarios.",
   "version": {
     "schema_version": "1.0.0",
     "snapshot_revision": 2,
-    "actor_build": "0.2"
+    "actor_build": "0.2.3"
   },
   "status": {
     "public_store_page": "verified",
