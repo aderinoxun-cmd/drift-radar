@@ -10,7 +10,7 @@ This repository is the machine-readable distribution package for the Drift Radar
 |---|---|
 | Product | `drift-radar-airbyte-hubspot-deals-demo` |
 | Schema version | 1.0.0 (snapshot revision 2) |
-| Hosted build | Apify Actor, build 0.2.1, limited permissions |
+| Hosted build | Apify Actor, latest tag, limited permissions |
 | Pricing | Free demo — no Actor surcharge; Apify platform usage may apply |
 
 ### Coverage snapshot (historical evidence only, captured 2026-12-05 / 2026-12-07)
