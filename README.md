@@ -94,6 +94,8 @@ The dataset contains one row. `available` means a historical finding matches the
 
 The demo adds no fee. Apify account, quota, and platform usage terms may apply to an Actor run. No orders, payment, sales messages, or signup forms are accepted by the demo.
 
+Buyer agents: the machine-readable offer (pricing, invocation examples, guarantees, payment protocols) is in [`agent-offer.json`](agent-offer.json).
+
 ## Limits and privacy
 
 Sources were captured on December 5 and 7, 2026. No live probes, monitoring, runtime validation, guarantees, or conclusions about other sync modes, other streams, account-specific settings, or versions not listed. No affiliation with Airbyte, HubSpot or Shopify; their names identify the systems covered. Source links are evidence references, not service offers.
