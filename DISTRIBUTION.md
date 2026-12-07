@@ -6,14 +6,14 @@ Machine-readable companion: [distribution.json](distribution.json).
 
 - Name: `drift-radar-airbyte-hubspot-deals-demo`
 - Actor ID: `sFWgod6pN6WLW0Bzn`
-- Title: Drift Radar — Airbyte Connector Drift Findings
+- Title: Drift Radar - Airbyte & Shopify Data Loss Check (HubSpot, Bulk)
 - Schema version: `1.0.0`
 - Snapshot revision: `2`
-- Actor build: `0.2`
+- Actor build: `0.2.3`
 - Public Store page: verified on `2026-12-07`; no live Actor run was performed for this package.
 - Freshness: `historical_only`; sources captured at `2026-12-07T14:55:00Z` (Shopify) and `2026-12-05` (HubSpot); runtime verification: none.
 
-The product checks for historical evidence of silently omitted records in exact Airbyte connector versions and sync scenarios. It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte, HubSpot or Shopify account and does not start a sync.
+The product checks for historical evidence of silently omitted records in exact Airbyte connector versions and sync scenarios: missing records, incomplete syncs, silently dropped rows (HubSpot deals, Shopify bulk streams). It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte, HubSpot or Shopify account and does not start a sync.
 
 ## Coverage
 
@@ -94,9 +94,9 @@ Schema: `../publication/.actor/input_schema.json`
 | Field | Type | Required | Values and notes |
 | --- | --- | --- | --- |
 | `operation` | string | no | `describe` or `check`; default `describe` |
-| `connector` | string | no | supported target: `source-hubspot` |
-| `stream` | string | no | supported stream: `deals` |
-| `scenario` | string | no | supported scenario: `deals_full_refresh_overwrite_concurrent_updates` |
+| `connector` | string | no | Airbyte connector id. Covered: `source-hubspot`, `source-shopify`. Other connectors return `unknown` |
+| `stream` | string | no | Stream id. Covered: `deals` (`source-hubspot`), `bulk_streams` (`source-shopify`: `discount_codes`, `metafield_customers`, `transactions` reported) |
+| `scenario` | string | no | Covered scenarios: `deals_full_refresh_overwrite_concurrent_updates` (HubSpot), `shopify_bulk_checkpoint_omission` (Shopify bulk: `objectCount >= job_checkpoint_interval`) |
 | `version` | string | no | exact connector version, without a `v` prefix; for example `6.13.0` |
 | `sync_state` | string | no | `absent`, `present`, or `unknown`; the `6.14.2` fix applies only when explicitly `absent` |
 
@@ -179,6 +179,7 @@ Sample output: `../publication/sample-output.json`
 | --- | --- | --- | --- | --- |
 | `ab-issue-91051` | `issue_report` | <https://github.com/airbytehq/airbyte/issues/91051> | Airbyte issue #91051; Connector Version and Relevant information | `2026-12-05T18:11:08Z` |
 | `ab-hubspot-changelog-6-14-2` | `release_note` | <https://github.com/airbytehq/airbyte/blob/master/docs/integrations/sources/hubspot.md> | HubSpot connector changelog, version 6.14.2; PR #91806 | `2026-12-05T18:10:48Z` |
+| `ab-issue-85372` | `issue_report` | <https://github.com/airbytehq/airbyte/issues/85372> | Airbyte issue #85372; open, needs-triage; two independent reports (bulk-job log analysis and an Airbyte Cloud reproduction on transactions) | `2026-12-07T14:55:00Z` |
 
 No affiliation with Airbyte or HubSpot. Their names identify the systems covered. Source links are evidence references, not service offers.
 
