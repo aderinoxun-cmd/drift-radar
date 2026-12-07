@@ -6,18 +6,20 @@ Machine-readable companion: [distribution.json](distribution.json).
 
 - Name: `drift-radar-airbyte-hubspot-deals-demo`
 - Actor ID: `sFWgod6pN6WLW0Bzn`
-- Title: Drift Radar — Airbyte × HubSpot Deals
+- Title: Drift Radar — Airbyte Connector Drift Findings
 - Schema version: `1.0.0`
-- Snapshot revision: `1`
-- Actor build: `0.1.1`
+- Snapshot revision: `2`
+- Actor build: `0.2`
 - Public Store page: verified on `2026-12-07`; no live Actor run was performed for this package.
-- Freshness: `historical_only`; sources captured at `2026-12-05T18:11:08Z`; runtime verification: none.
+- Freshness: `historical_only`; sources captured at `2026-12-07T14:55:00Z` (Shopify) and `2026-12-05` (HubSpot); runtime verification: none.
 
-The product checks for historical evidence of omitted HubSpot deals in an exact Airbyte connector version and sync scenario. It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte or HubSpot account and does not start a sync.
+The product checks for historical evidence of silently omitted records in exact Airbyte connector versions and sync scenarios. It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte, HubSpot or Shopify account and does not start a sync.
 
 ## Coverage
 
 This is the exact coverage from `publication/product.json`.
+
+### source-hubspot / deals / full_refresh_overwrite with concurrent updates
 
 | Connector version | Required conditions | Status | Basis |
 | --- | --- | --- | --- |
@@ -37,6 +39,28 @@ Case statements:
 
 - `6.13.0`: A public issue reports missing deals in completed full-refresh syncs; not independently reproduced by us. Evidence: https://github.com/airbytehq/airbyte/issues/91051
 - `6.14.2`: The maintainer documents a fix for the no-state full-refresh path; runtime not verified by us. Evidence: HubSpot connector changelog 6.14.2.
+
+### source-shopify / bulk streams / incremental with objectCount >= job_checkpoint_interval
+
+Reported streams: `discount_codes`, `metafield_customers`, `transactions`. A bulk job that finishes at or above the checkpoint interval between two polls is cancelled, emits zero records, advances state, and the sync reports success.
+
+| Connector version | Required conditions | Status | Basis |
+| --- | --- | --- | --- |
+| `3.5.1` | none | `affected` | `source_reported` (two independent public reports; open issue) |
+| `4.0.0` | none | `affected` | `source_reported` (issue states the code path is unchanged on master) |
+| Everything else | including omitted or unknown required conditions | `unknown` | - |
+
+- Platform: `airbyte`
+- Connector: `source-shopify`
+- Stream: `bulk_streams`
+- Scenario: `shopify_bulk_checkpoint_omission`
+- Sync mode: `incremental`
+- Finding code: `silent_record_omission`
+
+Case statements:
+
+- `3.5.1`: Two independent public reports cover bulk jobs at or above the checkpoint interval emitting zero records. Evidence: https://github.com/airbytehq/airbyte/issues/85372
+- `4.0.0`: The reporting issue says the same code path is still present in the 4.0.0 line; a reporter claim, not a maintainer confirmation. Evidence: https://github.com/airbytehq/airbyte/issues/85372
 
 `unknown` is not a finding of compatibility.
 
