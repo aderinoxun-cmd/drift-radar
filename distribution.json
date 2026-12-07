@@ -1,0 +1,197 @@
+{
+  "distribution_schema": "drift-radar-distribution/1.0",
+  "generated_at": "2026-12-07",
+  "name": "drift-radar-airbyte-hubspot-deals-demo",
+  "id": "sFWgod6pN6WLW0Bzn",
+  "product_id": "drift-radar-airbyte-hubspot-deals-demo",
+  "title": "Drift Radar — Airbyte × HubSpot Deals",
+  "description": "Check for historical evidence of omitted HubSpot deals in an exact Airbyte connector version and sync scenario. Returns a cited JSON finding or unknown.",
+  "version": {
+    "schema_version": "1.0.0",
+    "snapshot_revision": 1,
+    "actor_build": "0.1.1"
+  },
+  "status": {
+    "public_store_page": "verified",
+    "store_checked_at": "2026-12-07",
+    "search_listing_verified": false,
+    "live_run_verified": false,
+    "orders_enabled": false
+  },
+  "freshness": {
+    "state": "historical_only",
+    "sources_as_of": "2026-12-05T18:11:08Z",
+    "runtime_verified_at": null,
+    "valid_until": null
+  },
+  "coverage": {
+    "platform": "airbyte",
+    "connector": "source-hubspot",
+    "stream": "deals",
+    "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+    "sync_mode": "full_refresh_overwrite",
+    "trigger": "Existing deals are updated during the sync.",
+    "finding_code": "silent_record_omission",
+    "cases": [
+      {
+        "version": "6.13.0",
+        "requires": {},
+        "status": "affected",
+        "basis": "source_reported",
+        "statement": "A public issue reports missing deals in completed full-refresh syncs; not independently reproduced by us.",
+        "evidence": [
+          "ab-issue-91051"
+        ],
+        "next_action": "Reconcile destination deal IDs with an authorized source of truth before relying on completeness."
+      },
+      {
+        "version": "6.14.2",
+        "requires": {
+          "sync_state": "absent"
+        },
+        "status": "fix_documented",
+        "basis": "maintainer_documented",
+        "statement": "The maintainer documents a fix for the no-state full-refresh path; runtime not verified by us.",
+        "evidence": [
+          "ab-hubspot-changelog-6-14-2"
+        ],
+        "next_action": "This is not an upgrade approval. Validate completeness in an authorized environment before relying on the change."
+      }
+    ],
+    "otherwise": "unknown"
+  },
+  "access": {
+    "store": {
+      "url": "https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo",
+      "status": "public_page_verified",
+      "note": "Public Store page verified on 2026-12-07. Store search indexing and a live Actor run were not verified for this package."
+    },
+    "mcp": {
+      "server": "https://mcp.apify.com",
+      "standalone_mcp_server_required": false,
+      "flow": [
+        {
+          "step": 1,
+          "tool": "search-actors",
+          "authentication": "none for discovery",
+          "purpose": "Find the Actor in Apify Store."
+        },
+        {
+          "step": 2,
+          "tool": "fetch-actor-details",
+          "authentication": "none for discovery",
+          "purpose": "Read the input schema, README, pricing, and, on request, the output schema."
+        },
+        {
+          "step": 3,
+          "tool": "call-actor",
+          "authentication": "Apify account/OAuth or API token with run access and available quota",
+          "purpose": "Run describe or check. Returns run status and storage IDs, not the result."
+        },
+        {
+          "step": 4,
+          "tool": "get-dataset-items",
+          "authentication": "same access as the run",
+          "purpose": "Read the single result row from the run's default dataset."
+        }
+      ],
+      "note": "The product is an Apify Actor, not a standalone MCP server. Apify's MCP server exposes it."
+    },
+    "api": {
+      "run_endpoint": "https://api.apify.com/v2/actors/sFWgod6pN6WLW0Bzn/runs",
+      "method": "POST",
+      "content_type": "application/json",
+      "authentication": "Bearer Apify API token; not included in this package",
+      "note": "The endpoint starts an Actor run. Read the run's default dataset for the result."
+    }
+  },
+  "schemas": {
+    "path_base": "dist",
+    "input": "../publication/.actor/input_schema.json",
+    "output": "../publication/.actor/output_schema.json",
+    "dataset": "../publication/.actor/dataset_schema.json"
+  },
+  "sample_output": "../publication/sample-output.json",
+  "pricing": {
+    "actor_price": {
+      "model": "FREE",
+      "usd": 0,
+      "store_pricing_model": "pay_per_usage",
+      "note": "Free to use; only Apify platform usage is charged."
+    },
+    "pay_per_event": {
+      "status": "PLANNED",
+      "price_usd": null,
+      "note": "Price undetermined; not enabled."
+    },
+    "platform_usage": "Apify account, quota, and platform usage terms may apply.",
+    "orders_enabled": false
+  },
+  "commerce": {
+    "mode": "demo_only",
+    "actor_surcharge_usd": 0,
+    "platform_usage_may_apply": true,
+    "orders_enabled": false,
+    "interest_capture": "unavailable"
+  },
+  "agent_instructions": {
+    "describe": {
+      "input": {
+        "operation": "describe"
+      },
+      "effect": "Starts an Actor run when sent through call-actor or the API and returns machine-readable coverage in the default dataset.",
+      "no_run_alternative": "Read the coverage in this file or in publication/README.md without starting a run."
+    },
+    "check": {
+      "input": {
+        "operation": "check",
+        "connector": "source-hubspot",
+        "stream": "deals",
+        "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+        "version": "6.13.0"
+      },
+      "variants": [
+        {
+          "version": "6.13.0",
+          "requires": {}
+        },
+        {
+          "version": "6.14.2",
+          "requires": {
+            "sync_state": "absent"
+          }
+        }
+      ],
+      "effect": "Starts an Actor run and returns one result row in the default dataset."
+    },
+    "read_result": {
+      "mcp": "Call get-dataset-items with the datasetId returned by call-actor.",
+      "api": "Read the run's default dataset items endpoint.",
+      "semantics": "available=true means a historical finding matches the input. It is not a compatibility guarantee or a deployment approval."
+    }
+  },
+  "limitations": [
+    "Historical evidence only. No live probes, monitoring, or access to your Airbyte or HubSpot account.",
+    "No inference for incremental sync, other streams, account-specific settings, or other versions.",
+    "No runtime reproduction, incident frequency estimate, completeness guarantee, or deployment recommendation."
+  ],
+  "sources": {
+    "ab-issue-91051": {
+      "kind": "issue_report",
+      "url": "https://github.com/airbytehq/airbyte/issues/91051",
+      "locator": "Airbyte issue #91051; Connector Version and Relevant information",
+      "captured_at": "2026-12-05T18:11:08Z"
+    },
+    "ab-hubspot-changelog-6-14-2": {
+      "kind": "release_note",
+      "url": "https://github.com/airbytehq/airbyte/blob/master/docs/integrations/sources/hubspot.md",
+      "locator": "HubSpot connector changelog, version 6.14.2; PR #91806",
+      "captured_at": "2026-12-05T18:10:48Z"
+    }
+  },
+  "artifacts": {
+    "product_contract": "../publication/product.json",
+    "readme": "../publication/README.md",
+    "sample_output": "../publication/sample-output.json"
+  }
+}
