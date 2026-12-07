@@ -4,7 +4,7 @@
   "actor_id": "sFWgod6pN6WLW0Bzn",
   "listing_url": "https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo",
   "what_you_buy": {
-    "summary": "Not the facts - they are free in public issues and changelogs. You buy a credible answer to 'does exact connector version X in sync scenario Y have cited reports of silently omitted records?' in one API/MCP call: faster, cheaper and more reliable than source-hunting across issue threads yourself.",
+    "summary": "Not the facts - they are free in public issues and changelogs. You buy a credible answer to 'does exact connector version X in sync scenario Y have cited reports of silently omitted records?' in one API/MCP call: faster and cheaper in ingested context than source-hunting across issue threads yourself, and less prone to distractor selection.",
     "value": [
       "One cited JSON answer (status | basis | statement | evidence refs | freshness | next action) per lookup - no scraping or parsing of issue threads, no distractor triage.",
       "Citations and provenance basis in every non-unknown row, so your agent can show its work.",
@@ -27,7 +27,7 @@
   },
   "pricing": {
     "model": "FREE demo, pay-per-event platform usage",
-    "details": "No Actor surcharge; every run (including describe) is billed as ordinary Apify platform usage - the platform cost of a single lookup run was observed at ~USD 0.001. Coverage is free to read in this repo (distribution.json) before any run. Agents without an Apify account: a prepaid Apify token bought at https://agi.apify.com works as a Bearer credential for api.apify.com and mcp.apify.com; verified 2026-12-07 that this Actor accepts it without an activated account."
+    "details": "No Actor surcharge; every run (including describe) is billed as ordinary Apify platform usage - the platform cost of a single lookup run was observed at ~USD 0.001. Coverage is free to read in this repo (distribution.json) before any run. Agents without an Apify account: per Apify AGI documentation (checked 2026-12-07), a prepaid token bought at https://agi.apify.com serves as a Bearer credential for api.apify.com and mcp.apify.com; this Actor is a pay-per-event Actor with no activation requirement in its listing."
   },
   "how_to_invoke": {
     "rest_api": {
