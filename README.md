@@ -74,8 +74,21 @@ Machine-readable coverage (list, one entry per connector×stream×scenario), rea
 }
 ```
 
-The dataset contains one row. `available` means a historical finding matches the input. It does not mean safe to deploy. `basis`, `evidence`, `freshness` and `next_action` explain what the evidence supports and what to do next. Here are the decision fields from the sample (the full row is in `sample-output.json`):
+### Check a batch of targets (one run)
 
+```json
+{
+  "operation": "check_batch",
+  "targets": [
+    {"connector":"source-hubspot","stream":"deals","scenario":"deals_full_refresh_overwrite_concurrent_updates","version":"6.13.0"},
+    {"connector":"source-shopify","stream":"bulk_streams","scenario":"shopify_bulk_checkpoint_omission","version":"3.5.1"}
+  ]
+}
+```
+
+`targets` accepts 1 to 20 entries. The dataset contains one row per target, in input order. Every row echoes its exact target in `scope`, including rows that return `unknown`. Each row stands alone and says only what its own evidence supports; the demo draws no conclusion about a set of connectors.
+
+The dataset contains one row for `describe` and `check`. `available` means a historical finding matches the input. It does not mean safe to deploy. `basis`, `evidence`, `freshness` and `next_action` explain what the evidence supports and what to do next. Here are the decision fields from the sample (the full row is in `sample-output.json`):
 ```json
 {
   "available": true,
@@ -93,8 +106,6 @@ The dataset contains one row. `available` means a historical finding matches the
 ```
 
 The demo adds no fee. Apify account, quota, and platform usage terms may apply to an Actor run. No orders, payment, sales messages, or signup forms are accepted by the demo.
-
-Buyer agents: the machine-readable offer (pricing, invocation examples, guarantees, payment protocols) is in [`agent-offer.json`](agent-offer.json).
 
 ## Limits and privacy
 
