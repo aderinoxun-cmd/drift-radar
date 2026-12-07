@@ -1,6 +1,6 @@
 # Drift Radar
 
-Drift Radar checks an exact Airbyte connector version and sync scenario for historical evidence of silent record omission, and returns one cited JSON finding or unknown. Demo coverage: Airbyte source-hubspot / deals / full_refresh_overwrite with concurrent updates (6.13.0 affected per public issue; 6.14.2 fix_documented on the no-state path).
+Drift Radar checks an exact Airbyte connector version and sync scenario for historical evidence of silent record omission, and returns one cited JSON finding or unknown. Coverage snapshot r2: (1) Airbyte source-hubspot / deals / full_refresh_overwrite with concurrent updates - 6.13.0 affected per public issue, 6.14.2 fix_documented on the no-state path; (2) Airbyte source-shopify / bulk streams (discount_codes, metafield_customers, transactions) / incremental with objectCount >= job_checkpoint_interval - 3.5.1 and 4.0.0 affected per an open issue with two independent reports.
 
 - Store listing: https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo
 - Machine-readable package: distribution.json
