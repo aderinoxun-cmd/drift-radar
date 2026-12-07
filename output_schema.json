@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Drift Radar evidence result",
+  "properties": {
+    "result": {
+      "type": "string",
+      "title": "One lookup result (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
