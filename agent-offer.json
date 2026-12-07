@@ -27,7 +27,7 @@
   },
   "pricing": {
     "model": "FREE demo, pay-per-event platform usage",
-    "details": "No Actor surcharge; every run (including describe) is billed as ordinary Apify platform usage - the platform cost of a single lookup run was observed at ~USD 0.001. Coverage is free to read in this repo (distribution.json) before any run. Agents without an Apify account: per Apify AGI documentation (checked 2026-12-07), a prepaid token bought at https://agi.apify.com serves as a Bearer credential for api.apify.com and mcp.apify.com; this Actor is a pay-per-event Actor with no activation requirement in its listing."
+    "details": "No Actor surcharge; every run (including describe) is billed as ordinary Apify platform usage - the platform cost of a single lookup run was observed at ~USD 0.001. Coverage is free to read in this repo (distribution.json) before any run. Agents without an Apify account: per Apify AGI documentation (checked 2026-12-07), a prepaid token bought at https://agi.apify.com serves as a Bearer credential for api.apify.com and mcp.apify.com; this Actor is a pay-per-event Actor with no activation requirement in its listing. Payment protocols accepted at agi.apify.com: x402, mpp (card), skyfire."
   },
   "how_to_invoke": {
     "rest_api": {
