@@ -9,6 +9,7 @@
       "One cited JSON answer (status | basis | statement | evidence refs | freshness | next action) per lookup - no scraping or parsing of issue threads, no distractor triage.",
       "Citations and provenance basis in every non-unknown row, so your agent can show its work.",
       "Published coverage: read distribution.json in this repo to check coverage before spending any run.",
+      "check_batch: one run checks up to 20 exact targets and returns one row per target in input order, each row echoing its exact target in scope.",
       "Available through MCP and REST API without searching sources.",
       "Honest explicit unknown when a case is not covered - no invented findings."
     ]
@@ -20,14 +21,15 @@
   "scope": {
     "scenarios_covered": [
       "airbyte source-hubspot / deals / full_refresh_overwrite with concurrent updates (6.13.0 affected, 6.14.2 fix_documented on the no-state path)",
-      "airbyte source-shopify / bulk streams (discount_codes, metafield_customers, transactions) / incremental with objectCount >= job_checkpoint_interval (3.5.1 and 4.0.0 affected)"
+      "airbyte source-shopify / bulk streams (discount_codes, metafield_customers, transactions) / incremental with objectCount >= job_checkpoint_interval (3.5.1 and 4.0.0 affected)",
+      "airbyte source-pardot / 21 of 22 incremental streams (those whose manifest datetime_format uses -12:00; campaigns ... dynamic_contents) / pardot_incremental_cursor_offset_gap (1.0.65 affected; issue author plus one community comment with a local CDK test, no maintainer confirmation)"
     ],
     "everything_else": "unknown - not a compatibility finding",
-    "data_freshness": "historical evidence only, captured 2026-12-05 / 2026-12-07; no live monitoring"
+    "data_freshness": "historical evidence only, captured 2026-12-05 / 2026-12-07 / 2026-12-08; no live monitoring"
   },
   "pricing": {
-    "model": "FREE demo, pay-per-event platform usage",
-    "details": "No Actor surcharge; every run (including describe) is billed as ordinary Apify platform usage - the platform cost of a single lookup run was observed at ~USD 0.001. Coverage is free to read in this repo (distribution.json) before any run. Agents without an Apify account: per Apify AGI documentation (checked 2026-12-07), a prepaid token bought at https://agi.apify.com serves as a Bearer credential for api.apify.com and mcp.apify.com; this Actor is a pay-per-event Actor with no activation requirement in its listing. Payment protocols accepted at agi.apify.com: x402, mpp (card), skyfire."
+    "model": "FREE (no Actor price configured; each run is billed only as ordinary Apify platform usage)",
+    "details": "No Actor surcharge and no pay-per-event price is configured for this Actor (public actor object, checked 2026-12-08). Three test runs on 2026-12-08 cost 0.00008598-0.00013671 USD of platform usage each. Coverage is free to read in this repo (distribution.json) before any run. Agents without an Apify account: a prepaid token bought at https://agi.apify.com works as a Bearer credential for api.apify.com and mcp.apify.com, and it runs this Actor because the Actor requires only limited permissions (defaultRunOptions.forcePermissionLevel = LIMITED_PERMISSIONS; per docs.apify.com/agents/payments, checked 2026-12-08, a prepaid token runs any Actor that uses limited permissions). Payment protocols accepted at agi.apify.com: x402, mpp (card), skyfire."
   },
   "how_to_invoke": {
     "rest_api": {
@@ -35,13 +37,17 @@
       "method": "POST",
       "auth": "Bearer <Apify API token or prepaid AGI token>",
       "example_body": { "operation": "check", "connector": "source-shopify", "stream": "bulk_streams", "scenario": "shopify_bulk_checkpoint_omission", "version": "3.5.1" },
-      "example_body_hubspot_fix_path": { "operation": "check", "connector": "source-hubspot", "stream": "deals", "scenario": "deals_full_refresh_overwrite_concurrent_updates", "version": "6.14.2", "sync_state": "absent" }
+      "example_body_hubspot_fix_path": { "operation": "check", "connector": "source-hubspot", "stream": "deals", "scenario": "deals_full_refresh_overwrite_concurrent_updates", "version": "6.14.2", "sync_state": "absent" },
+      "example_body_batch": { "operation": "check_batch", "targets": [
+        { "connector": "source-hubspot", "stream": "deals", "scenario": "deals_full_refresh_overwrite_concurrent_updates", "version": "6.13.0" },
+        { "connector": "source-pardot", "stream": "visits", "scenario": "pardot_incremental_cursor_offset_gap", "version": "1.0.65" }
+      ] }
     },
     "mcp": {
       "discover": "mcp.apify.com requires any Apify token (free account token or prepaid AGI token) as Authorization Bearer; calls without a token are rejected. Then: fetch-actor-details with actor=merry_backrest/drift-radar-airbyte-hubspot-deals-demo",
       "run": "call-actor then get-dataset-items (requires Apify token or prepaid AGI token)"
     },
-    "input_contract": "Only these input fields exist: operation, connector, stream, scenario, version, sync_state (see input_schema.json; unknown fields are rejected).",
+    "input_contract": "Operations: describe (no fields) | check (fields: operation, connector, stream, scenario, version, sync_state) | check_batch (fields: operation, targets, an array of 1 to 20 objects with connector, stream, scenario, version, optional sync_state). Only these input fields exist; unknown fields are rejected (see input_schema.json).",
     "schemas": "input_schema.json / output_schema.json / dataset_schema.json in this repo"
   },
   "guarantees_and_limits": {
@@ -53,10 +59,11 @@
     "limits": [
       "Historical evidence only: no live probes, no runtime validation, no completeness guarantee.",
       "This is not an upgrade approval; any change should be validated in an authorized environment.",
-      "No affiliation with Airbyte, HubSpot or Shopify.",
+      "No affiliation with Airbyte, HubSpot, Shopify or Pardot.",
+      "Each check_batch row stands alone; no conclusion about a set of connectors is provided.",
       "Do not send customer records or secrets."
     ]
   },
   "machine_readable_package": "distribution.json (same repo)",
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }
