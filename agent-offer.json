@@ -38,7 +38,7 @@
       "example_body_hubspot_fix_path": { "operation": "check", "connector": "source-hubspot", "stream": "deals", "scenario": "deals_full_refresh_overwrite_concurrent_updates", "version": "6.14.2", "sync_state": "absent" }
     },
     "mcp": {
-      "discover": "fetch-actor-details with actor=merry_backrest/drift-radar-airbyte-hubspot-deals-demo (tokenless)",
+      "discover": "mcp.apify.com requires any Apify token (free account token or prepaid AGI token) as Authorization Bearer; calls without a token are rejected. Then: fetch-actor-details with actor=merry_backrest/drift-radar-airbyte-hubspot-deals-demo",
       "run": "call-actor then get-dataset-items (requires Apify token or prepaid AGI token)"
     },
     "input_contract": "Only these input fields exist: operation, connector, stream, scenario, version, sync_state (see input_schema.json; unknown fields are rejected).",
