@@ -5,11 +5,11 @@
   "id": "sFWgod6pN6WLW0Bzn",
   "product_id": "drift-radar-airbyte-hubspot-deals-demo",
   "title": "Drift Radar - Airbyte & Shopify Data Loss Check (HubSpot, Bulk)",
-  "description": "Check an Airbyte connector version for reported data loss: missing records, incomplete syncs, silently dropped rows (HubSpot deals, Shopify bulk streams). Returns one cited JSON finding or unknown for exact connector versions and sync scenarios.",
+  "description": "Check reported data loss for exact Airbyte connector versions and sync scenarios: missing records, incomplete syncs, silently dropped rows (HubSpot deals, Shopify bulk streams, Pardot incremental streams). Returns one cited JSON finding or unknown. No live checks, monitoring, or upgrade approval.",
   "version": {
     "schema_version": "1.0.0",
-    "snapshot_revision": 2,
-    "actor_build": "0.3.2"
+    "snapshot_revision": 3,
+    "actor_build": "0.4.2"
   },
   "status": {
     "public_store_page": "verified",
@@ -20,7 +20,7 @@
   },
   "freshness": {
     "state": "historical_only",
-    "sources_as_of": "2026-12-07T14:55:00Z",
+    "sources_as_of": "2026-12-08T08:17:20Z",
     "runtime_verified_at": null,
     "valid_until": null
   },
@@ -94,6 +94,489 @@
           "statement": "The reporting issue says the same code path is still present in the 4.0.0 line; a reporter claim, not a maintainer confirmation.",
           "evidence": [
             "ab-issue-85372"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "campaigns",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "list_membership",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "lists",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "prospects",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "users",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "visitor_activities",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "visitors",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "visits",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "emails",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "engagement_studio_programs",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "folder_contents",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "form_fields",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "landing_pages",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "lifecycle_stages",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "lifecycle_histories",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "list_emails",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "opportunities",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "tags",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "visitor_page_views",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "custom_fields",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
+          ],
+          "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
+        }
+      ],
+      "otherwise": "unknown"
+    },
+    {
+      "platform": "airbyte",
+      "connector": "source-pardot",
+      "stream": "dynamic_contents",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "sync_mode": "incremental",
+      "trigger": "Incremental sync whose manifest datetime_format hard-codes the offset -12:00 (21 of the 22 incremental streams).",
+      "finding_code": "silent_record_omission",
+      "cases": [
+        {
+          "version": "1.0.65",
+          "requires": {},
+          "status": "affected",
+          "basis": "source_reported",
+          "statement": "An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation, not independently reproduced by us.",
+          "evidence": [
+            "ab-issue-93964"
           ],
           "next_action": "Verify against an authorized source of truth before relying on completeness; not an upgrade approval."
         }
@@ -232,7 +715,7 @@
     }
   },
   "limitations": [
-    "Historical evidence only. No live probes, monitoring, or access to your Airbyte, HubSpot or Shopify account.",
+    "Historical evidence only. No live probes, monitoring, or access to your Airbyte, HubSpot, Shopify or Pardot account.",
     "No inference for other sync modes, other streams, account-specific settings, or versions not listed.",
     "No runtime reproduction, incident frequency estimate, completeness guarantee, or deployment recommendation."
   ],
@@ -254,6 +737,12 @@
       "url": "https://github.com/airbytehq/airbyte/issues/85372",
       "locator": "Airbyte issue #85372; open, needs-triage; two independent reports (bulk-job log analysis and an Airbyte Cloud reproduction on transactions)",
       "captured_at": "2026-12-07T14:55:00Z"
+    },
+    "ab-issue-93964": {
+      "kind": "issue_report",
+      "url": "https://github.com/airbytehq/airbyte/issues/93964",
+      "locator": "Airbyte issue #93964; open, needs-triage; issue author maxestorr and one community comment by akris61 with a local CDK test; no maintainer response at capture time",
+      "captured_at": "2026-12-08T08:17:20Z"
     }
   },
   "artifacts": {
