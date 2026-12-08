@@ -8,12 +8,12 @@ Machine-readable companion: [distribution.json](distribution.json).
 - Actor ID: `sFWgod6pN6WLW0Bzn`
 - Title: Drift Radar - Airbyte & Shopify Data Loss Check (HubSpot, Bulk)
 - Schema version: `1.0.0`
-- Snapshot revision: `2`
-- Actor build: `0.3.2` (adds `check_batch`: 1-20 targets per run; published on `latest`)
+- Snapshot revision: `3`
+- Actor build: `0.4.2` (adds `source-pardot` cursor-offset coverage, 21 streams, plus README prepaid and example-output sections; published on `latest`)
 - Public Store page: verified on `2026-12-07`; no live Actor run was performed for this package.
-- Freshness: `historical_only`; sources captured at `2026-12-07T14:55:00Z` (Shopify) and `2026-12-05` (HubSpot); runtime verification: none.
+- Freshness: `historical_only`; sources captured at `2026-12-05` (HubSpot), `2026-12-07` (Shopify) and `2026-12-08` (Pardot); runtime verification: none.
 
-The product checks for historical evidence of silently omitted records in exact Airbyte connector versions and sync scenarios: missing records, incomplete syncs, silently dropped rows (HubSpot deals, Shopify bulk streams). It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte, HubSpot or Shopify account and does not start a sync.
+The product checks for historical evidence of silently omitted records in exact Airbyte connector versions and sync scenarios: missing records, incomplete syncs, silently dropped rows (HubSpot deals, Shopify bulk streams, Pardot incremental streams). It returns one cited JSON finding or `unknown`. It does not connect to an Airbyte, HubSpot, Shopify or Pardot account and does not start a sync.
 
 ## Coverage
 
@@ -61,6 +61,15 @@ Case statements:
 
 - `3.5.1`: Two independent public reports cover bulk jobs at or above the checkpoint interval emitting zero records. Evidence: https://github.com/airbytehq/airbyte/issues/85372
 - `4.0.0`: The reporting issue says the same code path is still present in the 4.0.0 line; a reporter claim, not a maintainer confirmation. Evidence: https://github.com/airbytehq/airbyte/issues/85372
+
+### source-pardot / 21 of 22 incremental streams / cursor offset gap
+
+An open issue and one community comment with a local CDK test place a cursor offset gap on 21 of 22 incremental streams; no maintainer confirmation. Evidence: https://github.com/airbytehq/airbyte/issues/93964
+
+| Connector version | Required conditions | Status | Basis |
+| --- | --- | --- | --- |
+| `1.0.65` | none, on any of the 21 affected streams | `affected` | `source_reported` (issue author + one community comment with a local CDK test; open issue, no maintainer confirmation) |
+| Everything else | including omitted or unknown required conditions | `unknown` | - |
 
 `unknown` is not a finding of compatibility.
 
@@ -180,8 +189,9 @@ Sample output: `../publication/sample-output.json`
 | `ab-issue-91051` | `issue_report` | <https://github.com/airbytehq/airbyte/issues/91051> | Airbyte issue #91051; Connector Version and Relevant information | `2026-12-05T18:11:08Z` |
 | `ab-hubspot-changelog-6-14-2` | `release_note` | <https://github.com/airbytehq/airbyte/blob/master/docs/integrations/sources/hubspot.md> | HubSpot connector changelog, version 6.14.2; PR #91806 | `2026-12-05T18:10:48Z` |
 | `ab-issue-85372` | `issue_report` | <https://github.com/airbytehq/airbyte/issues/85372> | Airbyte issue #85372; open, needs-triage; two independent reports (bulk-job log analysis and an Airbyte Cloud reproduction on transactions) | `2026-12-07T14:55:00Z` |
+| `ab-issue-93964` | `issue_report` | <https://github.com/airbytehq/airbyte/issues/93964> | Airbyte issue #93964; open, needs-triage; issue author maxestorr and one community comment by akris61 with a local CDK test; no maintainer response at capture time | `2026-12-08T08:17:20Z` |
 
-No affiliation with Airbyte or HubSpot. Their names identify the systems covered. Source links are evidence references, not service offers.
+No affiliation with Airbyte, HubSpot, Shopify or Pardot. Their names identify the systems covered. Source links are evidence references, not service offers.
 
 ## Package contents
 
