@@ -9,5 +9,6 @@ Drift Radar checks an exact Airbyte connector version and sync scenario for hist
 - Example result: sample-output.json
 - Agent instructions and limits: DISTRIBUTION.md
 
-check_batch accepts up to 20 targets per run. Run flow for an AI agent via Apify MCP: search-actors -> fetch-actor-details -> call-actor -> get-dataset-items.
+describe returns the public coverage catalog (connector, stream, scenario, version, status, basis, evidence ids); full findings via check/check_batch.
+check_batch accepts up to 20 targets per run. Run flow for an AI agent via Apify MCP: search-actors -> fetch-actor-details -> call-actor -> get-dataset-items (read the dataset after the run finishes).
 Free demo: no Actor surcharge. Evidence-based, no live probes, no account access, no guarantees.

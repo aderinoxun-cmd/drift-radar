@@ -4,18 +4,18 @@
   "actor_id": "sFWgod6pN6WLW0Bzn",
   "listing_url": "https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo",
   "what_you_buy": {
-    "summary": "Not the facts - they are free in public issues and changelogs. You buy a credible answer to 'does exact connector version X in sync scenario Y have cited reports of silently omitted records?' in one API/MCP call: faster and cheaper in ingested context than source-hunting across issue threads yourself, and less prone to distractor selection.",
+    "summary": "Not the facts - they are free in public issues and changelogs. You buy a credible answer to 'does exact connector version X in sync scenario Y have cited reports of silently omitted records?' in one synchronous REST call (or a short Apify MCP sequence): faster and cheaper in ingested context than source-hunting across issue threads yourself, and less prone to distractor selection.",
     "value": [
       "One cited JSON answer (status | basis | statement | evidence refs | freshness | next action) per lookup - no scraping or parsing of issue threads, no distractor triage.",
       "Citations and provenance basis in every non-unknown row, so your agent can show its work.",
-      "Published coverage: read distribution.json in this repo to check coverage before spending any run.",
+      "Published coverage: describe returns the public coverage catalog (identifiers, statuses, bases, evidence ids - no findings); full findings come from check/check_batch. distribution.json in this repo lists the same catalog - check coverage before spending any run.",
       "check_batch: one run checks up to 20 exact targets and returns one row per target in input order, each row echoing its exact target in scope.",
       "Available through MCP and REST API without searching sources.",
       "Honest explicit unknown when a case is not covered - no invented findings."
     ]
   },
   "advantage_vs_self_search": {
-    "claim": "A cited answer in one call instead of web search plus issue and changelog reading.",
+    "claim": "A cited answer in one synchronous REST call (a short Apify MCP sequence when calling through MCP) instead of web search plus issue and changelog reading.",
     "internal_measurement": "Single-case internal measurement (2026-12-07, one HubSpot lookup): radar path 2 calls / 3.7 s / ~600 bytes ingested vs manual path 3 calls / 35 s / ~35 KB; both reached the correct cited finding. Single case, not a benchmark."
   },
   "scope": {
@@ -36,6 +36,7 @@
       "endpoint": "https://api.apify.com/v2/acts/merry_backrest~drift-radar-airbyte-hubspot-deals-demo/run-sync-get-dataset-items",
       "method": "POST",
       "auth": "Bearer <Apify API token or prepaid AGI token>",
+      "response": "Array of dataset rows: one row for check, one row per target for check_batch, in input order.",
       "example_body": { "operation": "check", "connector": "source-shopify", "stream": "bulk_streams", "scenario": "shopify_bulk_checkpoint_omission", "version": "3.5.1" },
       "example_body_hubspot_fix_path": { "operation": "check", "connector": "source-hubspot", "stream": "deals", "scenario": "deals_full_refresh_overwrite_concurrent_updates", "version": "6.14.2", "sync_state": "absent" },
       "example_body_batch": { "operation": "check_batch", "targets": [
@@ -45,7 +46,7 @@
     },
     "mcp": {
       "discover": "mcp.apify.com requires any Apify token (free account token or prepaid AGI token) as Authorization Bearer; calls without a token are rejected. Then: fetch-actor-details with actor=merry_backrest/drift-radar-airbyte-hubspot-deals-demo",
-      "run": "call-actor then get-dataset-items (requires Apify token or prepaid AGI token)"
+      "run": "call-actor then get-dataset-items (requires Apify token or prepaid AGI token); read the dataset after the run has finished - a longer-running run may need a status check first"
     },
     "input_contract": "Operations: describe (no fields) | check (fields: operation, connector, stream, scenario, version, sync_state) | check_batch (fields: operation, targets, an array of 1 to 20 objects with connector, stream, scenario, version, optional sync_state). Only these input fields exist; unknown fields are rejected (see input_schema.json).",
     "schemas": "input_schema.json / output_schema.json / dataset_schema.json in this repo"

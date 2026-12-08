@@ -5,13 +5,133 @@
   "schemaVersion": 1,
   "additionalProperties": false,
   "properties": {
-    "operation": {"title":"Operation","description":"Describe exact coverage, check one exact case, or check_batch 1-20 exact targets in one run.","type":"string","editor":"select","enum":["describe","check","check_batch"],"enumTitles":["Describe coverage","Check evidence","Check batch of targets"],"default":"describe","prefill":"describe"},
-    "connector": {"title":"Connector","description":"Airbyte connector id. Covered: source-hubspot, source-shopify. Other connectors return unknown.","type":"string","editor":"textfield","maxLength":64},
-    "stream": {"title":"Stream","description":"Stream id. Covered: deals (source-hubspot), bulk_streams (source-shopify: discount_codes, metafield_customers, transactions reported).","type":"string","editor":"textfield","maxLength":64},
-    "scenario": {"title":"Scenario","description":"Covered scenarios: deals_full_refresh_overwrite_concurrent_updates (HubSpot), shopify_bulk_checkpoint_omission (Shopify bulk: objectCount >= job_checkpoint_interval).","type":"string","editor":"textfield","maxLength":64},
-    "version": {"title":"Connector version","description":"Exact version as published, without a v prefix; e.g. 6.13.0 or 3.5.1.","type":"string","editor":"textfield","maxLength":64},
-    "sync_state": {"title":"Sync state","description":"Required for the documented HubSpot 6.14.2 fix path: the fix applies only when explicitly absent.","type":"string","editor":"select","enum":["absent","present","unknown"],"enumTitles":["Absent","Present","Unknown"]},
-    "targets": {"title":"Targets","description":"For check_batch only: 1 to 20 exact targets in one run. Each result row echoes its target in scope. Each row stands alone; no conclusion about the whole set is provided.","type":"array","editor":"schemaBased","minItems":1,"maxItems":20,"items":{"type":"object","additionalProperties":false,"required":["connector","stream","scenario","version"],"properties":{"connector":{"title":"Connector","description":"Airbyte connector id. Covered: source-hubspot, source-shopify. Other connectors return unknown.","type":"string","editor":"textfield","maxLength":64},"stream":{"title":"Stream","description":"Stream id. Covered: deals (source-hubspot), bulk_streams (source-shopify).","type":"string","editor":"textfield","maxLength":64},"scenario":{"title":"Scenario","description":"Covered scenarios: deals_full_refresh_overwrite_concurrent_updates (HubSpot), shopify_bulk_checkpoint_omission (Shopify bulk).","type":"string","editor":"textfield","maxLength":64},"version":{"title":"Connector version","description":"Exact version as published, without a v prefix; e.g. 6.13.0 or 3.5.1.","type":"string","editor":"textfield","maxLength":64},"sync_state":{"title":"Sync state","description":"Required for the documented HubSpot 6.14.2 fix path: the fix applies only when explicitly absent.","type":"string","editor":"select","enum":["absent","present","unknown"],"enumTitles":["Absent","Present","Unknown"]}}},"prefill":[]}
+    "operation": {
+      "title": "Operation",
+      "description": "Describe exact coverage, check one exact case, or check_batch 1-20 exact targets in one run.",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "describe",
+        "check",
+        "check_batch"
+      ],
+      "enumTitles": [
+        "Describe coverage",
+        "Check evidence",
+        "Check batch of targets"
+      ],
+      "default": "describe",
+      "prefill": "describe"
+    },
+    "connector": {
+      "title": "Connector",
+      "description": "Airbyte connector id. Covered: source-hubspot, source-shopify, source-pardot. Other connectors return unknown.",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 64
+    },
+    "stream": {
+      "title": "Stream",
+      "description": "Stream id. Covered: deals (source-hubspot), bulk_streams (source-shopify: discount_codes, metafield_customers, transactions reported), and 21 of 22 source-pardot incremental streams (campaigns, list_membership, lists, prospects, users, visitor_activities, visitors, visits, emails, engagement_studio_programs, folder_contents, form_fields, landing_pages, lifecycle_stages, lifecycle_histories, list_emails, opportunities, tags, visitor_page_views, custom_fields, dynamic_contents).",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 64
+    },
+    "scenario": {
+      "title": "Scenario",
+      "description": "Covered scenarios: deals_full_refresh_overwrite_concurrent_updates (HubSpot), shopify_bulk_checkpoint_omission (Shopify bulk: objectCount >= job_checkpoint_interval), pardot_incremental_cursor_offset_gap (Pardot incremental streams whose manifest datetime_format uses -12:00).",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 64
+    },
+    "version": {
+      "title": "Connector version",
+      "description": "Exact version as published, without a v prefix; e.g. 6.13.0 or 3.5.1.",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 64
+    },
+    "sync_state": {
+      "title": "Sync state",
+      "description": "Required for the documented HubSpot 6.14.2 fix path: the fix applies only when explicitly absent.",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "absent",
+        "present",
+        "unknown"
+      ],
+      "enumTitles": [
+        "Absent",
+        "Present",
+        "Unknown"
+      ]
+    },
+    "targets": {
+      "title": "Targets",
+      "description": "For check_batch only: 1 to 20 exact targets in one run. Each result row echoes its target in scope. Each row stands alone; no conclusion about the whole set is provided.",
+      "type": "array",
+      "editor": "schemaBased",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "connector",
+          "stream",
+          "scenario",
+          "version"
+        ],
+        "properties": {
+          "connector": {
+            "title": "Connector",
+            "description": "Airbyte connector id. Covered: source-hubspot, source-shopify, source-pardot. Other connectors return unknown.",
+            "type": "string",
+            "editor": "textfield",
+            "maxLength": 64
+          },
+          "stream": {
+            "title": "Stream",
+            "description": "Stream id. Covered: deals (source-hubspot), bulk_streams (source-shopify: discount_codes, metafield_customers, transactions reported), and 21 of 22 source-pardot incremental streams (campaigns, list_membership, lists, prospects, users, visitor_activities, visitors, visits, emails, engagement_studio_programs, folder_contents, form_fields, landing_pages, lifecycle_stages, lifecycle_histories, list_emails, opportunities, tags, visitor_page_views, custom_fields, dynamic_contents).",
+            "type": "string",
+            "editor": "textfield",
+            "maxLength": 64
+          },
+          "scenario": {
+            "title": "Scenario",
+            "description": "Covered scenarios: deals_full_refresh_overwrite_concurrent_updates (HubSpot), shopify_bulk_checkpoint_omission (Shopify bulk: objectCount >= job_checkpoint_interval), pardot_incremental_cursor_offset_gap (Pardot incremental streams whose manifest datetime_format uses -12:00).",
+            "type": "string",
+            "editor": "textfield",
+            "maxLength": 64
+          },
+          "version": {
+            "title": "Connector version",
+            "description": "Exact version as published, without a v prefix; e.g. 6.13.0 or 3.5.1.",
+            "type": "string",
+            "editor": "textfield",
+            "maxLength": 64
+          },
+          "sync_state": {
+            "title": "Sync state",
+            "description": "Required for the documented HubSpot 6.14.2 fix path: the fix applies only when explicitly absent.",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+              "absent",
+              "present",
+              "unknown"
+            ],
+            "enumTitles": [
+              "Absent",
+              "Present",
+              "Unknown"
+            ]
+          }
+        }
+      },
+      "prefill": []
+    }
   },
   "required": []
 }
