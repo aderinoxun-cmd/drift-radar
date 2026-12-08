@@ -152,3 +152,58 @@ Full rows, including `freshness`, `limitations` and `next_action`: `sample-outpu
 Sources were captured on December 5, 7 and 8, 2026. No live probes, monitoring, runtime validation, guarantees, or conclusions about other sync modes, other streams, account-specific settings, or versions not listed. No affiliation with Airbyte, HubSpot, Shopify or Pardot; their names identify the systems covered. Source links are evidence references, not service offers.
 
 Use only public version and scenario identifiers. Do not send customer records, contact information, account identifiers, or secrets. The Actor reads its assigned input and writes one result to its assigned Apify dataset; the platform may retain inputs, outputs, and run metadata under its terms. The Actor does not forward data to an external service or echo unexpected fields. Local use: `node main.cjs --local` with one JSON object on standard input, no network.
+
+## Use with CrewAI
+
+Connect Drift Radar as a tool for your [CrewAI](https://crewai.com/) crew with one line, using
+[`ApifyActorsTool`](https://docs.apify.com/integrations/crewai):
+
+```python
+from crewai_tools import ApifyActorsTool
+
+drift_radar_tool = ApifyActorsTool(actor_name="merry_backrest/drift-radar-airbyte-hubspot-deals-demo")
+```
+
+Requires the `APIFY_API_TOKEN` environment variable (any Apify account token, or a prepaid token
+bought at [agi.apify.com](https://agi.apify.com) without an account).
+
+This section follows the official Apify-CrewAI pattern; we have verified the pattern and the Actor's
+input contract, but have not run an end-to-end CrewAI integration test.
+
+Example agent that audits a connector version before a migration:
+
+```python
+from crewai import Agent, Task
+
+pipeline_auditor = Agent(
+    role="Data Pipeline Auditor",
+    goal="Check the exact Airbyte connector version and sync scenario against cited public reports of silently omitted records",
+    backstory="Data engineer who never trusts a sync report without reconciling record counts",
+    tools=[drift_radar_tool],
+)
+
+audit_task = Task(
+    description="Before we approve the upgrade, check Airbyte source-shopify 3.5.1 incremental bulk streams for cited public reports of dropped records.",
+    agent=pipeline_auditor,
+    expected_output="One JSON finding with status, basis, cited evidence and next action, or an explicit unknown.",
+)
+```
+
+The Actor call maps to its input contract:
+
+```json
+{
+  "operation": "check",
+  "connector": "source-shopify",
+  "stream": "bulk_streams",
+  "scenario": "shopify_bulk_checkpoint_omission",
+  "version": "3.5.1"
+}
+```
+
+Operations: `describe` (full machine-readable coverage, no fields), `check` (connector, stream,
+scenario, version, optional sync_state), `check_batch` (1-20 exact targets in one run).
+Historical public evidence only - no live probes, no account access, not an upgrade approval.
+Coverage is readable in `distribution.json` before any run.
+
+---
