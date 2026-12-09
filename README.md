@@ -301,3 +301,12 @@ No. It reports historical public evidence only; validate any change in an author
 **Where is the full coverage catalog?**
 In `distribution.json` in the repository - readable before any run - and from the `describe`
 operation.
+
+## Use it from n8n or an MCP client
+
+- **n8n**: import [`n8n/drift-radar-pre-migration-check.n8n.json`](https://github.com/aderinoxun-cmd/drift-radar/blob/main/n8n/drift-radar-pre-migration-check.n8n.json), create a Header Auth credential named `Apify API token (buyer)` with `Authorization: Bearer <your own Apify token>`, set connector / stream / scenario / version, run. One JSON row: a cited finding or an honest `unknown`.
+- **MCP discovery without an account**: [`n8n/mcp-discovery-config.json`](https://github.com/aderinoxun-cmd/drift-radar/blob/main/n8n/mcp-discovery-config.json) (`search-actors` and `fetch-actor-details` only).
+- **MCP run** (OAuth or your own token): [`n8n/mcp-run-config.json`](https://github.com/aderinoxun-cmd/drift-radar/blob/main/n8n/mcp-run-config.json).
+- Sample rows: [covered case](https://github.com/aderinoxun-cmd/drift-radar/blob/main/n8n/sample-response-known.json), [unknown](https://github.com/aderinoxun-cmd/drift-radar/blob/main/n8n/sample-response-unknown.json).
+- Anonymous MCP search may not return this Actor yet; use the direct Actor link: https://apify.com/merry_backrest/drift-radar-airbyte-hubspot-deals-demo
+- Historical evidence only; not an upgrade approval; no access to your Airbyte account.

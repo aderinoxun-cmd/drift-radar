@@ -1,0 +1,39 @@
+[
+  {
+    "product": "drift-radar-airbyte-hubspot-deals-demo",
+    "schema_version": "1.0.0",
+    "snapshot_revision": 3,
+    "freshness": {
+      "state": "historical_only",
+      "sources_as_of": "2026-12-08T08:17:20Z",
+      "runtime_verified_at": null,
+      "valid_until": null
+    },
+    "available": true,
+    "status": "affected",
+    "basis": "source_reported",
+    "finding_code": "silent_record_omission",
+    "scope": {
+      "connector": "source-hubspot",
+      "stream": "deals",
+      "scenario": "deals_full_refresh_overwrite_concurrent_updates",
+      "version": "6.13.0",
+      "requires": {}
+    },
+    "statement": "A public issue reports missing deals even though the sync completed. Not independently reproduced.",
+    "evidence": [
+      {
+        "kind": "issue_report",
+        "url": "https://github.com/airbytehq/airbyte/issues/91051",
+        "locator": "Airbyte issue #91051; Connector Version and Relevant information",
+        "captured_at": "2026-12-05T18:11:08Z"
+      }
+    ],
+    "next_action": "Reconcile destination deal IDs with an authorized source of truth before relying on completeness.",
+    "limitations": [
+      "Historical evidence only. No live probes, monitoring, or access to your Airbyte, HubSpot, Shopify or Pardot account.",
+      "No inference for other sync modes, other streams, account-specific settings, or versions not listed.",
+      "No runtime reproduction, incident frequency estimate, completeness guarantee, or deployment recommendation."
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "product": "drift-radar-airbyte-hubspot-deals-demo",
+    "schema_version": "1.0.0",
+    "snapshot_revision": 3,
+    "freshness": {
+      "state": "historical_only",
+      "sources_as_of": "2026-12-08T08:17:20Z",
+      "runtime_verified_at": null,
+      "valid_until": null
+    },
+    "available": false,
+    "status": "unknown",
+    "basis": "no_evidence",
+    "scope": {
+      "connector": "source-pardot",
+      "stream": "visits",
+      "scenario": "pardot_incremental_cursor_offset_gap",
+      "version": "1.0.64"
+    },
+    "evidence": [],
+    "next_action": "No matching evidence in this demo. Do not interpret unknown as compatible.",
+    "limitations": [
+      "Historical evidence only. No live probes, monitoring, or access to your Airbyte, HubSpot, Shopify or Pardot account.",
+      "No inference for other sync modes, other streams, account-specific settings, or versions not listed.",
+      "No runtime reproduction, incident frequency estimate, completeness guarantee, or deployment recommendation."
+    ]
+  }
+]

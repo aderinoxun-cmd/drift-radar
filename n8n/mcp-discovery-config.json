@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-discovery": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=search-actors,fetch-actor-details"
+    }
+  }
+}
